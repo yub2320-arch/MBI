@@ -1,0 +1,218 @@
+/* [기획서 양식 NFR-01, NFR-02] 큰 글씨(25pt 이상 기준) & 노란색 성공 피드백 */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  background-color: #f3f7f4;
+  color: #111827;
+  padding: 14px;
+}
+
+.app-container {
+  max-width: 720px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 3px solid #1b4332;
+  border-radius: 20px;
+  padding: 24px 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* 25pt(약 33px)에 맞춘 큰 글씨 반응형 스케일 */
+h1 {
+  font-size: clamp(28px, 6vw, 36px);
+  color: #1b4332;
+  margin: 0 0 12px;
+  text-align: center;
+}
+
+h2 {
+  font-size: clamp(26px, 5.5vw, 34px);
+  color: #111827;
+  margin: 0 0 10px;
+  text-align: center;
+}
+
+p {
+  font-size: clamp(22px, 4.8vw, 30px);
+  line-height: 1.45;
+  white-space: pre-line;
+  margin: 10px 0;
+}
+
+.notice {
+  background: #eef6f0;
+  border-left: 6px solid #1b4332;
+  border-radius: 12px;
+  padding: 16px;
+  font-size: clamp(19px, 4vw, 24px);
+  line-height: 1.45;
+  color: #1b4332;
+  margin: 16px 0;
+  white-space: pre-line;
+}
+
+.error-bar {
+  background: #fef2f2;
+  border: 3px solid #dc2626;
+  color: #991b1b;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: clamp(20px, 4.5vw, 26px);
+  font-weight: bold;
+  margin: 12px 0;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  min-height: 64px;
+  margin: 10px 0;
+  padding: 14px;
+  font-size: clamp(22px, 4.8vw, 28px);
+  font-weight: bold;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  background-color: #1b4332;
+  color: #ffffff;
+}
+
+.btn:hover { background-color: #2d6a4f; }
+.btn-secondary { background-color: #e5e7eb; color: #111827; }
+.btn-outline {
+  background-color: #ffffff;
+  color: #1b4332;
+  border: 3px solid #1b4332;
+}
+
+.btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.quiz-box, .step-card {
+  background: #f9fafb;
+  border: 2px solid #d1d5db;
+  border-radius: 14px;
+  padding: 18px;
+  margin: 14px 0;
+}
+
+.badge {
+  display: inline-block;
+  background: #1b4332;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.explanation {
+  background: #fffbeb;
+  border: 3px solid #d97706;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: clamp(20px, 4.5vw, 26px);
+  margin-top: 12px;
+}
+
+.camera-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #111827;
+  border-radius: 16px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.camera-wrap video,
+.camera-wrap canvas {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.metric-panel {
+  position: absolute;
+  top: 10px; right: 10px;
+  background: rgba(17, 24, 39, 0.85);
+  color: #fde047;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 20px;
+  font-weight: bold;
+  z-index: 5;
+}
+
+/* [기획서 NFR-02] 성공 시 노란색 "성공" 배너 */
+.success-banner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(17, 24, 39, 0.55);
+  color: #facc15;
+  font-size: clamp(44px, 12vw, 68px);
+  font-weight: 900;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+  z-index: 10;
+}
+
+.progress-wrap {
+  width: 100%;
+  height: 26px;
+  background: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #16a34a;
+  transition: width 0.1s linear;
+}
+
+.rep-counter {
+  text-align: center;
+  font-size: clamp(28px, 6vw, 36px);
+  font-weight: bold;
+  color: #1b4332;
+  margin: 8px 0;
+}
+
+.status-text {
+  text-align: center;
+  font-size: clamp(24px, 5vw, 32px);
+  font-weight: bold;
+  min-height: 40px;
+  color: #b45309;
+}
+
+.slider-box {
+  background: #fef3c7;
+  border: 2px solid #d97706;
+  border-radius: 12px;
+  padding: 14px;
+  margin-top: 12px;
+  font-size: 20px;
+}
+
+.slider-box input[type="range"] {
+  width: 100%;
+  height: 36px;
+}
+
+.hidden { display: none !important; }
